@@ -42,6 +42,10 @@ Like all my apps, it follows the shared architecture and conventions (single act
 - Icon: `res/drawable-nodpi/ic_launcher_foreground.png` (the Krillion shrimp, 432×432, kept inside the
   adaptive-icon safe zone) on the dark grey `icon_background` colour in `res/values/colors.xml`.
 
+## Wishlist
+
+What is wanted next is in the [wishlist](https://github.com/LukeNeedham/krillion-wrapper/tree/main/wishlist), one Markdown file per idea.
+
 ## License
 
 All rights reserved. See [LICENSE](LICENSE).
