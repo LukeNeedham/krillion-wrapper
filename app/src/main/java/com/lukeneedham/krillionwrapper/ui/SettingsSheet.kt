@@ -59,7 +59,7 @@ fun SettingsSheet(
                     .fillMaxWidth()
                     // Swallow taps on the sheet itself so they do not reach the scrim and close it.
                     .clickable(interactionSource = null, indication = null) {}
-                    .background(theme.surface, RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp))
+                    .background(theme.card, RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp))
                     .padding(horizontal = 20.dp, vertical = 20.dp),
             ) {
                 SettingsSheetContent(

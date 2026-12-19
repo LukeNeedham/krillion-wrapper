@@ -41,7 +41,7 @@ fun SettingsButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
             contentDescription = null,
             modifier = Modifier.size(22.dp),
             alpha = 0.9f,
-            colorFilter = ColorFilter.tint(theme.onSurfaceMuted),
+            colorFilter = ColorFilter.tint(theme.textSecondary),
         )
     }
 }
@@ -50,6 +50,6 @@ fun SettingsButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
 @Composable
 private fun Preview() {
     AppTheme {
-        SettingsButton(onClick = {}, modifier = Modifier.background(AppTheme.current.onSurface))
+        SettingsButton(onClick = {}, modifier = Modifier.background(AppTheme.current.onCard))
     }
 }
