@@ -30,8 +30,8 @@ fun SettingsButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
             .size(width = 40.dp, height = 30.dp)
-            .background(theme.background.copy(alpha = 0.4f))
-            .border(2.dp, theme.background.copy(alpha = 0.8f))
+            .background(theme.colors.background.copy(alpha = 0.4f))
+            .border(2.dp, theme.colors.background.copy(alpha = 0.8f))
             .clickable(role = Role.Button, onClick = onClick)
             .semantics { contentDescription = description },
         contentAlignment = Alignment.Center,
@@ -41,7 +41,7 @@ fun SettingsButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
             contentDescription = null,
             modifier = Modifier.size(22.dp),
             alpha = 0.9f,
-            colorFilter = ColorFilter.tint(theme.textSecondary),
+            colorFilter = ColorFilter.tint(theme.colors.textSecondary),
         )
     }
 }
@@ -50,6 +50,6 @@ fun SettingsButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
 @Composable
 private fun Preview() {
     AppTheme {
-        SettingsButton(onClick = {}, modifier = Modifier.background(AppTheme.current.onCard))
+        SettingsButton(onClick = {}, modifier = Modifier.background(AppTheme.current.colors.onCard))
     }
 }
