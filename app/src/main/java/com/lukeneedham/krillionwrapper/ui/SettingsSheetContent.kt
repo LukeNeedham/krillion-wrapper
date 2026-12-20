@@ -37,7 +37,7 @@ fun SettingsSheetContent(
         BasicText(
             text = stringResource(R.string.settings_title),
             style = TextStyle(
-                color = theme.colors.onCard,
+                color = theme.colors.card.text,
                 fontFamily = theme.typefaces.body,
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold,
@@ -68,7 +68,7 @@ private fun Preview() {
             inspectorOpen = false,
             onToggleInspector = {},
             onShowLayoutReport = {},
-            modifier = Modifier.background(AppTheme.current.colors.card).padding(20.dp),
+            modifier = Modifier.background(AppTheme.current.colors.card.background).padding(20.dp),
         )
     }
 }
@@ -82,7 +82,7 @@ private fun PreviewInspectorOpen() {
             inspectorOpen = true,
             onToggleInspector = {},
             onShowLayoutReport = {},
-            modifier = Modifier.background(AppTheme.current.colors.card).padding(20.dp),
+            modifier = Modifier.background(AppTheme.current.colors.card.background).padding(20.dp),
         )
     }
 }

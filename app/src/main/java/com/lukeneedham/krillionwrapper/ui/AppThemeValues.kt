@@ -20,17 +20,37 @@ data class AppThemeValues(
     @Immutable
     data class Colors(
         val background: Color,
-        val textPrimary: Color,
-        val card: Color,
-        val onCard: Color,
-        val textSecondary: Color,
-        val accent: Color,
-        val onAccent: Color,
+        val text: Text,
+        val card: Card,
+        val accent: Accent,
         val border: Color,
-        val failed: Color,
-        val warning: Color,
+        val status: Status,
         val scrim: Color,
-    )
+    ) {
+        @Immutable
+        data class Text(
+            val primary: Color,
+            val secondary: Color,
+        )
+
+        @Immutable
+        data class Card(
+            val background: Color,
+            val text: Color,
+        )
+
+        @Immutable
+        data class Accent(
+            val background: Color,
+            val text: Color,
+        )
+
+        @Immutable
+        data class Status(
+            val failed: Color,
+            val warning: Color,
+        )
+    }
 
     /** Every typeface the app uses, read as `AppTheme.current.typefaces`. A typeface is named for what it is used for, without `font` or `family`. */
     @Immutable

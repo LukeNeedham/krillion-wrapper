@@ -30,7 +30,7 @@ fun SettingsRow(title: String, detail: String, onClick: () -> Unit, modifier: Mo
         BasicText(
             text = title,
             style = TextStyle(
-                color = theme.colors.onCard,
+                color = theme.colors.card.text,
                 fontFamily = theme.typefaces.body,
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Medium,
@@ -38,7 +38,7 @@ fun SettingsRow(title: String, detail: String, onClick: () -> Unit, modifier: Mo
         )
         BasicText(
             text = detail,
-            style = TextStyle(color = theme.colors.textSecondary, fontFamily = theme.typefaces.body, fontSize = 13.sp),
+            style = TextStyle(color = theme.colors.text.secondary, fontFamily = theme.typefaces.body, fontSize = 13.sp),
         )
     }
 }
@@ -51,7 +51,7 @@ private fun Preview() {
             title = "Inspect the page",
             detail = "Shows the elements of the game under your finger.",
             onClick = {},
-            modifier = Modifier.background(AppTheme.current.colors.card),
+            modifier = Modifier.background(AppTheme.current.colors.card.background),
         )
     }
 }

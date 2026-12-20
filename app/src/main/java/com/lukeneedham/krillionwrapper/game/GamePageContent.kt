@@ -75,17 +75,17 @@ internal fun GamePageContent(
             ) {
                 BasicText(
                     text = stringResource(R.string.error_title),
-                    style = TextStyle(color = theme.colors.textPrimary, fontFamily = theme.typefaces.body, fontSize = 18.sp),
+                    style = TextStyle(color = theme.colors.text.primary, fontFamily = theme.typefaces.body, fontSize = 18.sp),
                 )
                 BasicText(
                     text = stringResource(R.string.error_retry),
                     modifier = Modifier
                         .padding(top = 16.dp)
                         .heightIn(min = 48.dp)
-                        .background(theme.colors.accent, RoundedCornerShape(12.dp))
+                        .background(theme.colors.accent.background, RoundedCornerShape(12.dp))
                         .clickable(role = Role.Button, onClick = onRetry)
                         .padding(horizontal = 24.dp, vertical = 12.dp),
-                    style = TextStyle(color = theme.colors.onAccent, fontFamily = theme.typefaces.body, fontSize = 16.sp),
+                    style = TextStyle(color = theme.colors.accent.text, fontFamily = theme.typefaces.body, fontSize = 16.sp),
                 )
             }
         }
