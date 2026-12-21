@@ -38,7 +38,7 @@ Every pull request is built by CI, which comments on it with a link to install t
 
 Like all my apps, it follows the shared architecture and conventions (single activity, Jetpack Compose, Navigation 3, MVVM with every page split into a `Page` and a `PageContent`, Koin): see [ci-workflows](https://github.com/LukeNeedham/ci-workflows/blob/main/docs/new-app.md).
 
-- Game URL: `GAME_URL` in `game/GameSite.kt` (the host is taken from it), and `GAME_SITE_CSS` there for krillion.io's own ad slots. The ad blocker itself is the shared library's `AdBlockingWebViewClient`.
+- Game URL: `GAME_URL` in `game/GameSite.kt` (the host is taken from it), and `GAME_SITE_CSS` there for krillion.io's own ad slots. The WebView, the ad blocker, the retry screen and the debug gear (debug pages, page inspector, layout report) are the shared library's `WebViewHost` and `WebViewScreen`; `MainActivity` only passes the game's own values (`GAME_LAYOUT_*` is what the layout report adds).
 - Icon: `res/drawable-nodpi/ic_launcher_foreground.png` (the Krillion shrimp, 432×432, kept inside the
   adaptive-icon safe zone) on the dark grey `icon_background` colour in `res/values/colors.xml`.
 
