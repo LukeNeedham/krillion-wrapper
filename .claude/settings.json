@@ -16,7 +16,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/require_conventions.py\" --skill lukeneedham-conventions --ext .kt,.kts"
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/require_conventions.py\" --skill webview-conventions --ext .kt,.kts"
           }
         ]
       },
@@ -35,17 +35,6 @@
           {
             "type": "command",
             "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/check_pr_json.py\""
-          }
-        ]
-      }
-    ],
-    "PostToolUse": [
-      {
-        "matcher": "Edit|Write|MultiEdit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/check_conventions.py\""
           }
         ]
       }
