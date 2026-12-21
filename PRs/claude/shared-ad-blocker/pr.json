@@ -1,0 +1,12 @@
+{
+  "type": "llm",
+  "session": "https://claude.ai/code/session_011Hqj22tbTgYqto7iWPnGNG",
+  "description": "Moves the ad blocking and the `WebViewClient` of the game onto the shared library, as every WebView wrapper does now (`docs/webview-app.md` in ci-workflows).\n\n- `common` 1.0.0 to 1.1.0, which has `AdBlockingWebViewClient` and `AdBlocker` (`com.lukeneedham.common.webview`).\n- Deleted `AdBlocker.kt` and `GameWebViewClient.kt`: the host list, the empty response, the hide-ads script, the link handling and the load callbacks are the library's. `GameViewModel` builds `AdBlockingWebViewClient(application, GAME_URL, GAME_SITE_CSS, ...)` with the same callbacks as before.\n- New `game/GameSite.kt` holds `GAME_URL` and `GAME_SITE_CSS`: krillion.io's own ad slots (`kr-ad-*`) and the layout fixes (`.kr-ad-layout`, `.ds-root`), the only part of the old script that is specific to this site. The Mediavine and generic selectors are in the library now.\n- `readme.yml` developer notes point at the new place.\n\nBehaviour should not change. Differences: the host check no longer needs a `GAME_HOST` constant (it is taken from `GAME_URL`), and the style element and marker attribute of the script are named `common-hide-ads` and `adBlockerHidden`. The Kotlin was not compiled here, so the build on CI is the test.",
+  "testing": [
+    "Open the game: it loads in the app, and the layout fills the screen with no empty strip at the bottom.",
+    "Play a round: no banner, sticky ad bar or ad block shows at the top, the bottom or in the results.",
+    "Tap a link that goes to another site (a social or ad link): it opens in the browser, not in the app.",
+    "Turn on airplane mode and open the app: the error screen shows, and Retry loads the game once the network is back.",
+    "Press Back after opening a second page of the game: it goes back in the page, and leaves the app from the first page."
+  ]
+}

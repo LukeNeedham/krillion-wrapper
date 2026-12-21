@@ -11,6 +11,7 @@ import android.webkit.WebView
 import android.webkit.CookieManager
 import androidx.lifecycle.ViewModel
 import com.lukeneedham.common.logger.Logger
+import com.lukeneedham.common.webview.AdBlockingWebViewClient
 import com.lukeneedham.krillionwrapper.R
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -56,8 +57,10 @@ internal class GameViewModel(private val application: Application) : ViewModel()
             setSupportZoom(false)
             builtInZoomControls = false
         }
-        webViewClient = GameWebViewClient(
+        webViewClient = AdBlockingWebViewClient(
             context = application,
+            siteUrl = GAME_URL,
+            siteCss = GAME_SITE_CSS,
             onPageStarted = { mainFrameFailed = false },
             onPageFinished = { if (!mainFrameFailed) _uiState.update { it.copy(errorShown = false) } },
             onMainFrameFailed = {
