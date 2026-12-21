@@ -1,4 +1,4 @@
-# Copied from LukeNeedham/ci-workflows (callers/trigger_on_pull_request.yml). Do not edit it here: change it there.
+# Copied from LukeNeedham/ci-workflows (callers/webview/trigger_on_pull_request.yml). Do not edit it here: change it there.
 name: On Pull Request
 
 on:
@@ -14,4 +14,6 @@ permissions:
 jobs:
   android:
     uses: LukeNeedham/ci-workflows/.github/workflows/android_pr.yml@main
+    with:
+      stack: webview
     secrets: inherit
