@@ -1,0 +1,12 @@
+{
+  "type": "llm",
+  "session": "https://claude.ai/code/session_011Hqj22tbTgYqto7iWPnGNG",
+  "description": "Moves the game onto the shared library's WebView of a wrapper (`docs/webview-app.md` in ci-workflows): `common` 1.2.0 has `WebViewHost`, `WebViewScreen`, the ad blocker, the inspector and the layout report, so the app keeps only what is the game's own.\n\n- `MainActivity` makes a `WebViewHost` (`GAME_URL`, `GAME_SITE_CSS`, the retry strings and colours) and calls `WebViewScreen`, with the dark `KrillionDebugTheme`, the game's layout selectors and the gear where it was.\n- Deleted (now the library's): the ad blocker and the `WebViewClient`, `GameViewModel`, the game page and its content, the settings sheet, button and rows, the page inspector and `eruda.js` (the library downloads it when first used, in debug builds), the layout report, the router, routes and navigation, Koin, the theme, and the dependencies that only they used (Koin, Navigation 3, lifecycle, serialization). About 1000 lines less.\n- `game/GameSite.kt` has the game's own values: `GAME_URL`, `GAME_SITE_CSS` and what the layout report adds.\n\nThe debug pages (logs, crashes, and now network) open from the same gear as before; the settings sheet is the library's, so its wording differs and the gear is a plain icon. The Kotlin could not be compiled here, so the build on CI is the test.",
+  "testing": [
+    "Open the game: it loads in the app, fills the screen with no empty strip at the bottom, and the screen stays on.",
+    "Play a round: no banner, sticky ad bar or ad block shows, and links to other sites open in the browser.",
+    "In airplane mode, open the app: *Can't reach Krillion* and *Retry* show, and Retry loads the game once the connection is back.",
+    "Press Back after opening a page of the game: it goes back in the game, and leaves the app from the first page.",
+    "Install the debug APK: the gear opens the sheet with *Debug*, the page inspector and the layout report; Debug opens the logs, crashes and network pages, and Back closes them one by one."
+  ]
+}

@@ -4,17 +4,62 @@ import android.os.Bundle
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.core.view.WindowCompat
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import com.lukeneedham.common.webview.WebViewHost
+import com.lukeneedham.common.webview.WebViewScreen
+import com.lukeneedham.krillionwrapper.game.GAME_LAYOUT_SCRIPT
+import com.lukeneedham.krillionwrapper.game.GAME_LAYOUT_SELECTORS
+import com.lukeneedham.krillionwrapper.game.GAME_SITE_CSS
+import com.lukeneedham.krillionwrapper.game.GAME_URL
+import com.lukeneedham.krillionwrapper.ui.KrillionDebugTheme
 
-/** The one activity. It only sets up the window and calls [Root]; the game is the page `game/GamePage.kt`. */
+/**
+ * The one activity: the game in a [WebViewHost], drawn full screen by [WebViewScreen] (both the shared library's: the page, Back, the retry
+ * screen and, in debug builds, the gear with the debug pages, the inspector and the layout report). Only the game's own values are here.
+ */
 class MainActivity : ComponentActivity() {
+    private lateinit var host: WebViewHost
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
+        enableEdgeToEdge()
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        // Android 15+ draws edge to edge; the game page keeps the game clear of the system bars.
-        WindowCompat.setDecorFitsSystemWindows(window, false)
 
-        setContent { Root() }
+        host = WebViewHost(
+            application = application,
+            siteUrl = GAME_URL,
+            siteCss = GAME_SITE_CSS,
+            backgroundColor = getColor(R.color.background),
+            errorTitle = getString(R.string.error_title),
+            retryLabel = getString(R.string.error_retry),
+            textColor = 0xFFE8F1FF.toInt(),
+            buttonColor = 0xFFFF5D8F.toInt(),
+            buttonTextColor = 0xFF050A14.toInt(),
+            debug = BuildConfig.DEBUG,
+        )
+        setContent {
+            WebViewScreen(
+                host = host,
+                theme = KrillionDebugTheme,
+                layoutSelectors = GAME_LAYOUT_SELECTORS,
+                layoutScript = GAME_LAYOUT_SCRIPT,
+                // Over the game's own menu buttons' row, where the page has nothing
+                gearModifier = Modifier.padding(start = 50.dp, top = 15.dp),
+            )
+        }
+        host.start(savedInstanceState)
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        host.saveState(outState)
+    }
+
+    override fun onDestroy() {
+        host.destroy()
+        super.onDestroy()
     }
 }
