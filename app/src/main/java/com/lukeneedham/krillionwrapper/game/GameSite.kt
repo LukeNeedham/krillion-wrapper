@@ -14,3 +14,10 @@ internal const val GAME_SITE_CSS =
         ".kr-ad-layout{--kr-rail-bottom:0px !important;--kr-ad-dock-lift:0px !important;}" +
         // The game screen is fixed 50px above the bottom of the page, leaving an empty strip where the sticky ad would go
         ".ds-root{bottom:0 !important;}"
+
+/** What the layout report adds for this site: its own layout elements, and the room the page reserves at the bottom. */
+internal val GAME_LAYOUT_SELECTORS = listOf(".kr-ad-layout", ".ds-root", ".ds-done", ".ds-done-inner", ".ds-stage")
+
+internal const val GAME_LAYOUT_SCRIPT =
+    "(function () { var l = document.querySelector('.kr-ad-layout'); " +
+        "return ['rail-bottom=' + (l ? getComputedStyle(l).getPropertyValue('--kr-rail-bottom') : 'no layout')]; })()"
