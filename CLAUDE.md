@@ -26,6 +26,12 @@
   to render, so a screenshot of the running app is committed by hand in `docs/screenshots/`). Every app has a `LICENSE` file.
 - **The wishlist** is the directory `wishlist/`: one Markdown file per feature or change wanted in this app. When you
   are asked to pick up a wishlist item, implement it and **delete its file in the same PR**. Do not add items unasked.
+- **At the start of every session, check the launcher icon.** It is still the template's placeholder when
+  `ic_launcher_foreground.xml` (under `app/src/*/res/drawable/`) contains the path `M54,30L78,54L54,78L30,54Z`, a white diamond.
+  If it does, design the app's real icon now, from what the user says the app is about (or, if that is not clear yet, offer to and
+  ask what it should show): replace the foreground vector and the `ic_launcher_background` colour, keep the foreground inside the
+  safe zone, and include it in the session's PR. Never draw or edit `app-icon.png`: CI renders it from the adaptive icon
+  (`docs/app-icon.md` in `LukeNeedham/ci-workflows`). Say nothing about the icon when it is already the app's own.
 - **The Stop hook's git warnings** ("unpushed commit(s)", or commits "Unverified" with a `github-actions[bot]` email):
   run `git fetch origin` and check again, and do nothing else. CI can push commits of its own to a PR branch after you
   push, so your local copy of the remote branch is out of date and Git thinks commits are local only. Never amend,
