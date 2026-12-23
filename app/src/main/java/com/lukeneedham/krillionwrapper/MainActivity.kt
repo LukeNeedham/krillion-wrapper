@@ -5,17 +5,13 @@ import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.padding
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
-import com.lukeneedham.common.webview.DebugGear
 import com.lukeneedham.common.webview.WebViewHost
 import com.lukeneedham.common.webview.WebViewScreen
 import com.lukeneedham.krillionwrapper.game.GAME_LAYOUT_SCRIPT
 import com.lukeneedham.krillionwrapper.game.GAME_LAYOUT_SELECTORS
 import com.lukeneedham.krillionwrapper.game.GAME_SITE_CSS
 import com.lukeneedham.krillionwrapper.game.GAME_URL
+import com.lukeneedham.krillionwrapper.ui.KrillionDebugButton
 import com.lukeneedham.krillionwrapper.ui.KrillionDebugTheme
 
 /**
@@ -48,10 +44,7 @@ class MainActivity : ComponentActivity() {
                 theme = KrillionDebugTheme,
                 layoutSelectors = GAME_LAYOUT_SELECTORS,
                 layoutScript = GAME_LAYOUT_SCRIPT,
-                // The debug button is the app's: the library's gear, over the game's own menu buttons' row, where the page has nothing
-                debugButton = { onClick ->
-                    DebugGear(onClick, Modifier.align(Alignment.TopStart).padding(start = 50.dp, top = 15.dp))
-                },
+                debugButton = { onClick -> KrillionDebugButton(onClick) },
             )
         }
         host.start(savedInstanceState)
